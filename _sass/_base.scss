@@ -227,6 +227,30 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// About page: the photo starts level with the name. On phones the name comes first.
+.about-page {
+  @media (max-width: 575.98px) {
+    display: flex;
+    flex-direction: column;
+
+    .post-header {
+      order: -1;
+    }
+
+    // full width, without the side gap used next to the text
+    .profile[class*="float-"] {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  @media (min-width: 576px) {
+    .profile {
+      margin-top: 0.55rem; // matches the top of the capital letters in the name
+    }
+  }
+}
+
 .post-description {
   margin-bottom: 2rem;
   font-size: 0.875rem;
@@ -330,8 +354,14 @@ ul.task-list input[type="checkbox"] {
       }
 
       i::before {
-        color: var(--social-icon-color, var(--global-text-color));
+        color: var(--global-text-color);
         transition-property: all 0.2s ease-in-out;
+      }
+
+      &:hover {
+        i::before {
+          color: var(--global-theme-color);
+        }
       }
     }
   }
@@ -389,19 +419,6 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-// Social icon brand colors (navbar and bottom)
-// GitHub and X logos are officially black/white, so they use the text color.
-
-.social {
-  .ai-google-scholar {
-    --social-icon-color: #4285f4;
-  }
-
-  .fa-linkedin {
-    --social-icon-color: #0a66c2;
-  }
-}
-
 // Social (bottom)
 
 .social {
@@ -429,12 +446,16 @@ ul.task-list input[type="checkbox"] {
       }
 
       i::before {
-        color: var(--social-icon-color, var(--global-text-color));
+        color: var(--global-text-color);
         transition-property: all 0.2s ease-in-out;
       }
 
       &:hover {
         text-decoration: none;
+
+        i::before {
+          color: var(--global-theme-color);
+        }
       }
     }
   }

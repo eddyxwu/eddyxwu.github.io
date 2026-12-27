@@ -824,6 +824,10 @@ ${math}
     var names = ent.author.split(" and ");
     let name_strings = names.map((name) => {
       name = name.trim();
+      // Organizations are written as author={{Name}} in BibTeX: show them as is.
+      if (/^\{.*\}$/.test(name)) {
+        return name.slice(1, -1);
+      }
       if (name.indexOf(",") != -1) {
         var last = name.split(",")[0].trim();
         var firsts = name.split(",")[1];

@@ -1,0 +1,24 @@
+{% comment %} Citation section for distill posts. Enable with `citation: true` in the front matter. {% endcomment %}
+{% assign citation_url = site.url | split: '/' | join: '/' | append: page.url %}
+{% assign citation_slug = page.slug | remove: '-' %}
+{% assign citation_key = page.citation_key | default: citation_slug %}
+{% comment %} Liquid can't print literal braces next to its own, so decode them. {% endcomment %}
+{% assign lb = '%7B' | url_decode %}
+{% assign rb = '%7D' | url_decode %}
+<h3 id="citation">Citation</h3>
+<div class="post-citation">
+  <p>Citation if needed:</p>
+  <div class="citation-box">
+    <div class="citation-text">{{ site.last_name }}, {{ site.first_name }}. “{{ page.title }}.” {{ page.date | date: '%B %Y' }}. {{ citation_url }}</div>
+  </div>
+  <p>or in BibTeX</p>
+  <div class="citation-box">
+    <pre class="citation-text">@article{{ lb }}{{ site.last_name | downcase }}{{ page.date | date: '%Y' }}{{ citation_key }},
+  title   = "{{ page.title | replace: '&', '\&' }}",
+  author  = "{{ site.last_name }}, {{ site.first_name }}",
+  year    = "{{ page.date | date: '%Y' }}",
+  month   = "{{ page.date | date: '%B' }}",
+  url     = "{{ citation_url }}"
+{{ rb }}</pre>
+  </div>
+</div>

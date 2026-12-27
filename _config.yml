@@ -82,8 +82,8 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 
-blog_name: al-folio # blog_name will be displayed in your blog page
-blog_description: a simple whitespace theme for academics
+blog_name: Blog # blog_name will be displayed in your blog page
+blog_description: # optional tagline displayed under the blog name
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 
@@ -117,13 +117,9 @@ disqus_shortname: al-folio # put your disqus shortname
 # External sources.
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
-  - name: Google Blog
-    posts:
-      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-        published_date: 2024-05-14
+# external_sources:
+#   - name: medium.com
+#     rss_url: https://medium.com/@your-username/feed
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -189,21 +185,19 @@ exclude:
   - vendor
   - _pages/cv.md
   - _pages/teaching.md
-  - _pages/blog.md
   - _pages/repositories.md
   - _pages/books.md
   - _pages/profiles.md
   - _pages/publications.md
   - _pages/dropdown.md
   - _news/
-  - _posts/
 keep_files:
   - CNAME
   - .nojekyll
 
 # Plug-ins
 plugins:
-#  - jekyll-archives-v2
+  - jekyll-archives-v2
   - jekyll-email-protect
   - jekyll-feed
   - jekyll-get-json
@@ -251,13 +245,13 @@ terser:
 # Jekyll Archives
 # -----------------------------------------------------------------------------
 
-#jekyll-archives:
-#  posts:
-#    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
-#    permalinks:
-#      year: "/blog/:year/"
-#      tags: "/blog/:type/:name/"
-#      categories: "/blog/:type/:name/"
+jekyll-archives:
+  posts:
+    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+    permalinks:
+      year: "/blog/:year/"
+      tags: "/blog/:type/:name/"
+      categories: "/blog/:type/:name/"
 #  books:
 #    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 
