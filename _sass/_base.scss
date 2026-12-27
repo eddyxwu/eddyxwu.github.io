@@ -245,6 +245,14 @@ ul.task-list input[type="checkbox"] {
   }
 
   @media (min-width: 576px) {
+    // Space above the intro. The last line is pulled back up by the same amount so it stays put.
+    $intro-offset: 3rem;
+    padding-top: $intro-offset;
+
+    .clearfix > p:last-child {
+      margin-top: -$intro-offset;
+    }
+
     .profile {
       margin-top: 0.55rem; // matches the top of the capital letters in the name
     }
