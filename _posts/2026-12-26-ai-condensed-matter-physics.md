@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: AI Agent Structures for Theoretical and Experimental Condensed Matter Physics, Introduction
-description: Overview of the current landscape of AI for condensed matter physics (also a test that everything in my blog works properly)
+description: Overview of the current landscape of AI for condensed matter physics (also a test that everything in my blog works properly). This is taken from an introduction section from a paper on research I did at Princeton.
 date: 2026-12-26
 related_posts: false
 citation: true # adds a citation section above the references

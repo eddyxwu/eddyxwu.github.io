@@ -1455,3 +1455,10 @@ figure.cover {
     color: #23212d !important;
   }
 }
+
+// Zoomed images: show them above the page content and the fixed navbar.
+
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 1050;
+}
