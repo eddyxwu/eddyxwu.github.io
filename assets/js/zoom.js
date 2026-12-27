@@ -1,1 +1,1 @@
-$(document).ready((function(){medium_zoom=mediumZoom("[data-zoomable]",{background:getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color")+"ee"})}));
+$(document).ready((function(){medium_zoom=mediumZoom("[data-zoomable]",{background:"color-mix(in srgb, var(--global-bg-color) 93%, transparent)"}),medium_zoom.on("open",(function(n){const o=n.target.getBoundingClientRect(),i=Math.min(.2*window.innerHeight,(window.innerHeight-1.1*o.height)/2,(window.innerWidth-1.1*o.width)/2);medium_zoom.update({margin:Math.max(16,i)})}))}));
